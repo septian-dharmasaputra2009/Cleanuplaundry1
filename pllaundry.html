@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Harga Laundry — 200 Layanan Lengkap</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-soft: #e0f2fe;
+            --accent: #0ea5e9;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-pill: 999px;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 25px rgba(2, 132, 199, 0.10);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #0369a1 0%, #0284c7 52%, #06b6d4 100%);
+            color: #fff;
+            padding: 28px 18px 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .brand-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.35rem, 3vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .stats-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            width: 100%;
+        }
+
+        .stats-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 5px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 0.72rem;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* Floating Control Panel */
+        .controls-wrap {
+            margin-top: -42px;
+            position: sticky;
+            top: 10px;
+            z-index: 30;
+        }
+
+        .controls-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 260px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 44px;
+            padding: 0 40px 0 42px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            background: var(--surface-soft);
+            color: var(--text);
+            transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            border: none;
+            background: #e2e8f0;
+            color: #334155;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .clear-btn.visible {
+            display: inline-flex;
+        }
+
+        .sort-select {
+            height: 44px;
+            padding: 0 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface-soft);
+            color: var(--text);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .category-nav {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+        }
+
+        .category-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-btn {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: #334155;
+            padding: 7px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 0.82rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cat-btn:hover {
+            border-color: var(--accent);
+            color: var(--primary-dark);
+            background: #f0f9ff;
+        }
+
+        .cat-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+        }
+
+        .cat-count {
+            font-size: 0.72rem;
+            padding: 1px 6px;
+            border-radius: var(--radius-pill);
+            background: rgba(15, 23, 42, 0.08);
+        }
+
+        .cat-btn.active .cat-count {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Main Grid */
+        main {
+            padding: 24px 0 56px;
+            min-height: 60vh;
+        }
+
+        .meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        @media (min-width: 640px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 960px) {
+            .grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: #7dd3fc;
+            box-shadow: 0 10px 22px rgba(2, 132, 199, 0.12);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: var(--radius-pill);
+            border: 1px solid transparent;
+        }
+
+        .badge-kiloan { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+        .badge-satuan { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+        .badge-dry { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+        .badge-jaket { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+        .badge-sepatu { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+        .badge-tas { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+        .badge-rumah { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+        .badge-bayi { background: #fdf2f8; color: #be185d; border-color: #fbcfe8; }
+
+        .code {
+            font-size: 0.74rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .card-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .card-bottom {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .price {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .unit {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--muted);
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        /* Empty State */
+        .empty {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 64px 16px;
+            background: var(--surface);
+            border: 1px dashed #cbd5e1;
+            border-radius: var(--radius-lg);
+        }
+
+        .empty.visible {
+            display: flex;
+        }
+
+        .empty h2 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 20px 0;
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container hero-inner">
+            <div class="brand-row">
+                <div class="brand">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <rect x="4" y="2" width="16" height="20" rx="3"></rect>
+                            <circle cx="12" cy="13" r="4.5"></circle>
+                            <circle cx="8.5" cy="6" r="1" fill="currentColor" stroke="none"></circle>
+                            <circle cx="12" cy="6" r="1" fill="currentColor" stroke="none"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>Daftar Harga Laundry</h1>
+                        <p>Katalog lengkap cuci, setrika, dry cleaning &amp; perawatan khusus</p>
+                    </div>
+                </div>
+                <div class="stats-bar">
+                    <span class="stat-pill" id="totalBadge">200 Layanan</span>
+                    <span class="stat-pill">8 Kategori</span>
+                    <span class="stat-pill">Jabodetabek &amp; Banten</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container controls-wrap">
+        <div class="controls-card">
+            <div class="search-row">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                    </svg>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Cari layanan... (contoh: kemeja, sepatu, karpet, kilat)"
+                        aria-label="Cari layanan laundry"
+                    >
+                    <button type="button" id="clearSearch" class="clear-btn" aria-label="Hapus pencarian" title="Hapus">&times;</button>
+                </div>
+
+            </div>
+
+            <nav id="categoryNav" class="category-nav" aria-label="Filter kategori"></nav>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="meta-bar">
+            <span id="resultSummary">Menampilkan 200 layanan</span>
+            <span id="activeFilterLabel">Kategori: Semua</span>
+        </div>
+
+        <div id="emptyState" class="empty">
+            <h2>Layanan tidak ditemukan</h2>
+            <p>Coba kata kunci lain atau kembalikan filter ke semua kategori.</p>
+            <button type="button" id="resetBtn" class="btn-primary">Reset Filter</button>
+        </div>
+
+        <section id="laundryGrid" class="grid" aria-label="Daftar layanan laundry"></section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <span>&copy; 2026 Layanan Laundry Bersih &amp; Wangi. Harga dapat berubah sewaktu-waktu.</span>
+            <span>Mode offline-ready &bull; Responsif mobile &amp; desktop</span>
+        </div>
+    </footer>
+
+    <script>
+        const LAUNDRY_SERVICES = [
+            // 1. Kiloan (1 - 20)
+            { id: 1, name: "Cuci Kering Lipat Reguler (3 Hari)", category: "Kiloan", price: 6000, unit: "kg" },
+            { id: 2, name: "Cuci Kering Lipat Express (1 Hari)", category: "Kiloan", price: 10000, unit: "kg" },
+            { id: 3, name: "Cuci Kering Lipat Kilat (6 Jam)", category: "Kiloan", price: 15000, unit: "kg" },
+            { id: 4, name: "Cuci Setrika Reguler (3 Hari)", category: "Kiloan", price: 8000, unit: "kg" },
+            { id: 5, name: "Cuci Setrika Express (1 Hari)", category: "Kiloan", price: 13000, unit: "kg" },
+            { id: 6, name: "Cuci Setrika Kilat (6 Jam)", category: "Kiloan", price: 18000, unit: "kg" },
+            { id: 7, name: "Cuci Setrika Super Kilat (3 Jam)", category: "Kiloan", price: 25000, unit: "kg" },
+            { id: 8, name: "Setrika Saja Reguler (2 Hari)", category: "Kiloan", price: 5000, unit: "kg" },
+            { id: 9, name: "Setrika Saja Express (1 Hari)", category: "Kiloan", price: 8000, unit: "kg" },
+            { id: 10, name: "Setrika Saja Kilat (6 Jam)", category: "Kiloan", price: 12000, unit: "kg" },
+            { id: 11, name: "Cuci Kering Saja (Tanpa Lipat)", category: "Kiloan", price: 5000, unit: "kg" },
+            { id: 12, name: "Cuci Basah Saja (Peras)", category: "Kiloan", price: 4000, unit: "kg" },
+            { id: 13, name: "Cuci Lipat Khusus Pakaian Putih", category: "Kiloan", price: 8000, unit: "kg" },
+            { id: 14, name: "Cuci Setrika Khusus Pakaian Putih", category: "Kiloan", price: 11000, unit: "kg" },
+            { id: 15, name: "Cuci Lipat Khusus Jeans & Denim", category: "Kiloan", price: 9000, unit: "kg" },
+            { id: 16, name: "Cuci Setrika Khusus Jeans & Denim", category: "Kiloan", price: 12000, unit: "kg" },
+            { id: 17, name: "Cuci Lipat Pakaian Dalam & Kaos Kaki", category: "Kiloan", price: 10000, unit: "kg" },
+            { id: 18, name: "Cuci Setrika Handuk & Lap Rumah", category: "Kiloan", price: 9000, unit: "kg" },
+            { id: 19, name: "Cuci Setrika Seragam Kerja Kiloan", category: "Kiloan", price: 9500, unit: "kg" },
+            { id: 20, name: "Cuci Kering Lipat Sprei & Sarung Bantal", category: "Kiloan", price: 10000, unit: "kg" },
+
+            // 2. Satuan Pakaian (21 - 55)
+            { id: 21, name: "Kemeja Lengan Pendek", category: "Satuan Pakaian", price: 12000, unit: "pcs" },
+            { id: 22, name: "Kemeja Lengan Panjang", category: "Satuan Pakaian", price: 15000, unit: "pcs" },
+            { id: 23, name: "Kemeja Batik Tulis / Sutra", category: "Satuan Pakaian", price: 25000, unit: "pcs" },
+            { id: 24, name: "Kemeja Batik Cap / Print", category: "Satuan Pakaian", price: 15000, unit: "pcs" },
+            { id: 25, name: "Kaos Oblong / T-Shirt", category: "Satuan Pakaian", price: 10000, unit: "pcs" },
+            { id: 26, name: "Kaos Polo / Berkerah", category: "Satuan Pakaian", price: 12000, unit: "pcs" },
+            { id: 27, name: "Blouse Wanita", category: "Satuan Pakaian", price: 15000, unit: "pcs" },
+            { id: 28, name: "Tunik / Atasan Muslimah", category: "Satuan Pakaian", price: 18000, unit: "pcs" },
+            { id: 29, name: "Gamis Polos / Harian", category: "Satuan Pakaian", price: 22000, unit: "pcs" },
+            { id: 30, name: "Gamis Syar'i (Set Kerudung)", category: "Satuan Pakaian", price: 30000, unit: "set" },
+            { id: 31, name: "Celana Panjang Bahan / Katun", category: "Satuan Pakaian", price: 15000, unit: "pcs" },
+            { id: 32, name: "Celana Panjang Jeans", category: "Satuan Pakaian", price: 18000, unit: "pcs" },
+            { id: 33, name: "Celana Chino", category: "Satuan Pakaian", price: 16000, unit: "pcs" },
+            { id: 34, name: "Celana Pendek / Cargo", category: "Satuan Pakaian", price: 12000, unit: "pcs" },
+            { id: 35, name: "Celana Kulot / Palazzo", category: "Satuan Pakaian", price: 15000, unit: "pcs" },
+            { id: 36, name: "Rok Pendek / Mini", category: "Satuan Pakaian", price: 12000, unit: "pcs" },
+            { id: 37, name: "Rok Panjang / Maxi / Plisket", category: "Satuan Pakaian", price: 18000, unit: "pcs" },
+            { id: 38, name: "Daster / Baju Tidur", category: "Satuan Pakaian", price: 10000, unit: "pcs" },
+            { id: 39, name: "Piyama Set (Baju + Celana)", category: "Satuan Pakaian", price: 18000, unit: "set" },
+            { id: 40, name: "Jilbab / Hijab Segi Empat", category: "Satuan Pakaian", price: 8000, unit: "pcs" },
+            { id: 41, name: "Pashmina / Shawl", category: "Satuan Pakaian", price: 10000, unit: "pcs" },
+            { id: 42, name: "Mukena Standar (Atasan + Bawahan)", category: "Satuan Pakaian", price: 20000, unit: "set" },
+            { id: 43, name: "Mukena Sutra / Bordir Mewah", category: "Satuan Pakaian", price: 30000, unit: "set" },
+            { id: 44, name: "Sarung Tenun / Batik", category: "Satuan Pakaian", price: 12000, unit: "pcs" },
+            { id: 45, name: "Baju Koko Lengan Pendek", category: "Satuan Pakaian", price: 14000, unit: "pcs" },
+            { id: 46, name: "Baju Koko Lengan Panjang", category: "Satuan Pakaian", price: 16000, unit: "pcs" },
+            { id: 47, name: "Seragam Sekolah SD/SMP/SMA (Atasan)", category: "Satuan Pakaian", price: 12000, unit: "pcs" },
+            { id: 48, name: "Seragam Sekolah (Setelan)", category: "Satuan Pakaian", price: 20000, unit: "set" },
+            { id: 49, name: "Seragam Pramuka / Olahraga", category: "Satuan Pakaian", price: 18000, unit: "set" },
+            { id: 50, name: "Wearpack / Baju Kerja Bengkel", category: "Satuan Pakaian", price: 25000, unit: "pcs" },
+            { id: 51, name: "Kaos Kaki (Cuci Bersih)", category: "Satuan Pakaian", price: 5000, unit: "pasang" },
+            { id: 52, name: "Sarung Tangan Kain", category: "Satuan Pakaian", price: 7000, unit: "pasang" },
+            { id: 53, name: "Dasi Formal", category: "Satuan Pakaian", price: 10000, unit: "pcs" },
+            { id: 54, name: "Sapu Tangan", category: "Satuan Pakaian", price: 4000, unit: "pcs" },
+            { id: 55, name: "Celemek / Apron Dapur", category: "Satuan Pakaian", price: 12000, unit: "pcs" },
+
+            // 3. Dry Cleaning & Jas/Gaun (56 - 80)
+            { id: 56, name: "Jas Pria (Atasan Saja)", category: "Dry Cleaning", price: 35000, unit: "pcs" },
+            { id: 57, name: "Jas Pria Setelan (Jas + Celana)", category: "Dry Cleaning", price: 55000, unit: "set" },
+            { id: 58, name: "Jas Setelan 3 Pieces (Jas+Rompi+Celana)", category: "Dry Cleaning", price: 75000, unit: "set" },
+            { id: 59, name: "Blazer Wanita", category: "Dry Cleaning", price: 30000, unit: "pcs" },
+            { id: 60, name: "Blazer Setelan (Blazer + Rok/Celana)", category: "Dry Cleaning", price: 50000, unit: "set" },
+            { id: 61, name: "Tuxedo Formal Set", category: "Dry Cleaning", price: 80000, unit: "set" },
+            { id: 62, name: "Kebaya Polos / Encim", category: "Dry Cleaning", price: 35000, unit: "pcs" },
+            { id: 63, name: "Kebaya Payet / Brokat Standar", category: "Dry Cleaning", price: 50000, unit: "pcs" },
+            { id: 64, name: "Kebaya Pengantin / Gaun Payet Berat", category: "Dry Cleaning", price: 150000, unit: "pcs" },
+            { id: 65, name: "Gaun Pesta Pendek (Cocktail Dress)", category: "Dry Cleaning", price: 45000, unit: "pcs" },
+            { id: 66, name: "Gaun Pesta Panjang (Evening Gown)", category: "Dry Cleaning", price: 75000, unit: "pcs" },
+            { id: 67, name: "Gaun Pengantin Sederhana", category: "Dry Cleaning", price: 180000, unit: "pcs" },
+            { id: 68, name: "Gaun Pengantin Mewah / Ekor Panjang", category: "Dry Cleaning", price: 350000, unit: "pcs" },
+            { id: 69, name: "Beskap Jawa / Adat", category: "Dry Cleaning", price: 45000, unit: "pcs" },
+            { id: 70, name: "Baju Adat Nusantara (Set Lengkap)", category: "Dry Cleaning", price: 85000, unit: "set" },
+            { id: 71, name: "Kain Songket / Ulos", category: "Dry Cleaning", price: 35000, unit: "pcs" },
+            { id: 72, name: "Rompi / Vest Jas", category: "Dry Cleaning", price: 20000, unit: "pcs" },
+            { id: 73, name: "Coat / Mantel Musim Dingin Panjang", category: "Dry Cleaning", price: 65000, unit: "pcs" },
+            { id: 74, name: "Trench Coat", category: "Dry Cleaning", price: 55000, unit: "pcs" },
+            { id: 75, name: "Syal Wol / Kasmir", category: "Dry Cleaning", price: 20000, unit: "pcs" },
+            { id: 76, name: "Dry Clean Kemeja Sutra", category: "Dry Cleaning", price: 25000, unit: "pcs" },
+            { id: 77, name: "Dry Clean Celana Wol", category: "Dry Cleaning", price: 25000, unit: "pcs" },
+            { id: 78, name: "Dry Clean Blouse Payet", category: "Dry Cleaning", price: 30000, unit: "pcs" },
+            { id: 79, name: "Baju Toga Wisuda (Jubah + Topi)", category: "Dry Cleaning", price: 40000, unit: "set" },
+            { id: 80, name: "Baju Kurung Melayu", category: "Dry Cleaning", price: 35000, unit: "set" },
+
+            // 4. Jaket & Kulit (81 - 100)
+            { id: 81, name: "Jaket Parasut / Windbreaker", category: "Jaket & Kulit", price: 20000, unit: "pcs" },
+            { id: 82, name: "Jaket Jeans / Denim", category: "Jaket & Kulit", price: 25000, unit: "pcs" },
+            { id: 83, name: "Jaket Hoodie / Sweater Katun", category: "Jaket & Kulit", price: 20000, unit: "pcs" },
+            { id: 84, name: "Jaket Varsity / Bomber", category: "Jaket & Kulit", price: 28000, unit: "pcs" },
+            { id: 85, name: "Jaket Parka Tebal", category: "Jaket & Kulit", price: 35000, unit: "pcs" },
+            { id: 86, name: "Jaket Gunung / Outdoor (Waterproof)", category: "Jaket & Kulit", price: 40000, unit: "pcs" },
+            { id: 87, name: "Jaket Bulu Angsa (Puffer/Down)", category: "Jaket & Kulit", price: 50000, unit: "pcs" },
+            { id: 88, name: "Jaket Motor / Touring (Dengan Protector)", category: "Jaket & Kulit", price: 45000, unit: "pcs" },
+            { id: 89, name: "Jaket Kulit Asli (Deep Clean)", category: "Jaket & Kulit", price: 85000, unit: "pcs" },
+            { id: 90, name: "Jaket Kulit Sintetis / Oscar", category: "Jaket & Kulit", price: 45000, unit: "pcs" },
+            { id: 91, name: "Jaket Suede", category: "Jaket & Kulit", price: 75000, unit: "pcs" },
+            { id: 92, name: "Jaket Rajut / Cardigan", category: "Jaket & Kulit", price: 20000, unit: "pcs" },
+            { id: 93, name: "Rompi Kulit Asli", category: "Jaket & Kulit", price: 55000, unit: "pcs" },
+            { id: 94, name: "Perawatan Kondisioner Jaket Kulit", category: "Jaket & Kulit", price: 40000, unit: "pcs" },
+            { id: 95, name: "Recolor / Cat Ulang Jaket Kulit", category: "Jaket & Kulit", price: 250000, unit: "pcs" },
+            { id: 96, name: "Jaket Fleece Tebal", category: "Jaket & Kulit", price: 25000, unit: "pcs" },
+            { id: 97, name: "Jaket Bulu / Fur Coat", category: "Jaket & Kulit", price: 70000, unit: "pcs" },
+            { id: 98, name: "Jas Hujan (Setelan)", category: "Jaket & Kulit", price: 20000, unit: "set" },
+            { id: 99, name: "Sarung Tangan Kulit", category: "Jaket & Kulit", price: 30000, unit: "pasang" },
+            { id: 100, name: "Topi Kulit", category: "Jaket & Kulit", price: 35000, unit: "pcs" },
+
+            // 5. Sepatu & Sandal (101 - 125)
+            { id: 101, name: "Fast Clean Sepatu (Bagian Luar & Sol)", category: "Sepatu", price: 25000, unit: "pasang" },
+            { id: 102, name: "Deep Clean Sepatu Kanvas / Mesh", category: "Sepatu", price: 40000, unit: "pasang" },
+            { id: 103, name: "Deep Clean Sepatu Kulit / Leather", category: "Sepatu", price: 55000, unit: "pasang" },
+            { id: 104, name: "Deep Clean Sepatu Suede / Nubuck", category: "Sepatu", price: 60000, unit: "pasang" },
+            { id: 105, name: "Deep Clean Sepatu Putih (White Treatment)", category: "Sepatu", price: 50000, unit: "pasang" },
+            { id: 106, name: "Deep Clean Sepatu Sneakers Premium", category: "Sepatu", price: 65000, unit: "pasang" },
+            { id: 107, name: "Deep Clean Sepatu Boots Pendek", category: "Sepatu", price: 60000, unit: "pasang" },
+            { id: 108, name: "Deep Clean Sepatu Boots Tinggi", category: "Sepatu", price: 80000, unit: "pasang" },
+            { id: 109, name: "Deep Clean Sepatu Pantofel", category: "Sepatu", price: 45000, unit: "pasang" },
+            { id: 110, name: "Deep Clean Sepatu Futsal / Bola", category: "Sepatu", price: 40000, unit: "pasang" },
+            { id: 111, name: "Deep Clean Sepatu Gunung / Outdoor", category: "Sepatu", price: 55000, unit: "pasang" },
+            { id: 112, name: "Deep Clean Sepatu Anak-anak", category: "Sepatu", price: 25000, unit: "pasang" },
+            { id: 113, name: "Deep Clean Flat Shoes / Wedges", category: "Sepatu", price: 35000, unit: "pasang" },
+            { id: 114, name: "Deep Clean High Heels", category: "Sepatu", price: 40000, unit: "pasang" },
+            { id: 115, name: "Cuci Sandal Gunung / Kulit", category: "Sepatu", price: 30000, unit: "pasang" },
+            { id: 116, name: "Cuci Sandal Selop / Karet", category: "Sepatu", price: 20000, unit: "pasang" },
+            { id: 117, name: "Unyellowing Midsole (Pemutih Sol)", category: "Sepatu", price: 50000, unit: "pasang" },
+            { id: 118, name: "Reglue / Lem Ulang Sepatu Ringan", category: "Sepatu", price: 40000, unit: "pasang" },
+            { id: 119, name: "Reglue / Lem Ulang Sepatu Berat", category: "Sepatu", price: 75000, unit: "pasang" },
+            { id: 120, name: "Repaint / Cat Ulang Kanvas (1 Warna)", category: "Sepatu", price: 120000, unit: "pasang" },
+            { id: 121, name: "Repaint / Cat Ulang Suede", category: "Sepatu", price: 150000, unit: "pasang" },
+            { id: 122, name: "Repaint / Cat Ulang Kulit", category: "Sepatu", price: 160000, unit: "pasang" },
+            { id: 123, name: "Repaint Midsole Sepatu", category: "Sepatu", price: 85000, unit: "pasang" },
+            { id: 124, name: "Waterproof Coating Sepatu", category: "Sepatu", price: 35000, unit: "pasang" },
+            { id: 125, name: "Cuci Tali Sepatu Saja", category: "Sepatu", price: 5000, unit: "pasang" },
+
+            // 6. Tas, Koper & Helm (126 - 145)
+            { id: 126, name: "Cuci Tas Ransel / Backpack Kecil", category: "Tas & Helm", price: 35000, unit: "pcs" },
+            { id: 127, name: "Cuci Tas Ransel / Backpack Besar", category: "Tas & Helm", price: 50000, unit: "pcs" },
+            { id: 128, name: "Cuci Tas Carrier / Gunung (>40L)", category: "Tas & Helm", price: 75000, unit: "pcs" },
+            { id: 129, name: "Cuci Tas Selempang / Sling Bag", category: "Tas & Helm", price: 30000, unit: "pcs" },
+            { id: 130, name: "Cuci Tote Bag Kanvas", category: "Tas & Helm", price: 25000, unit: "pcs" },
+            { id: 131, name: "Cuci Tas Laptop", category: "Tas & Helm", price: 35000, unit: "pcs" },
+            { id: 132, name: "Cuci Tas Kulit Sintetis", category: "Tas & Helm", price: 45000, unit: "pcs" },
+            { id: 133, name: "Cuci Tas Kulit Asli (Leather Care)", category: "Tas & Helm", price: 80000, unit: "pcs" },
+            { id: 134, name: "Cuci Tas Branded / Mewah (Deep Care)", category: "Tas & Helm", price: 150000, unit: "pcs" },
+            { id: 135, name: "Cuci Dompet Kulit / Kanvas", category: "Tas & Helm", price: 25000, unit: "pcs" },
+            { id: 136, name: "Cuci Koper Ukuran Cabin (18-20 Inch)", category: "Tas & Helm", price: 65000, unit: "pcs" },
+            { id: 137, name: "Cuci Koper Ukuran Medium (22-24 Inch)", category: "Tas & Helm", price: 85000, unit: "pcs" },
+            { id: 138, name: "Cuci Koper Ukuran Large (26-28 Inch)", category: "Tas & Helm", price: 110000, unit: "pcs" },
+            { id: 139, name: "Cuci Helm Half Face (Standar)", category: "Tas & Helm", price: 25000, unit: "pcs" },
+            { id: 140, name: "Cuci Helm Full Face", category: "Tas & Helm", price: 35000, unit: "pcs" },
+            { id: 141, name: "Cuci Helm Retro / Bogo / Cargloss", category: "Tas & Helm", price: 30000, unit: "pcs" },
+            { id: 142, name: "Cuci Helm Cross / Trail", category: "Tas & Helm", price: 40000, unit: "pcs" },
+            { id: 143, name: "Cuci Helm Sepeda / Skateboard", category: "Tas & Helm", price: 20000, unit: "pcs" },
+            { id: 144, name: "Poles & Wax Kaca / Body Helm", category: "Tas & Helm", price: 20000, unit: "pcs" },
+            { id: 145, name: "Cuci Topi Baseball / Snapback", category: "Tas & Helm", price: 20000, unit: "pcs" },
+
+            // 7. Bedcover, Karpet & Rumah Tangga (146 - 175)
+            { id: 146, name: "Bedcover Single", category: "Rumah Tangga", price: 25000, unit: "pcs" },
+            { id: 147, name: "Bedcover Queen / Sedang", category: "Rumah Tangga", price: 35000, unit: "pcs" },
+            { id: 148, name: "Bedcover King / Jumbo", category: "Rumah Tangga", price: 45000, unit: "pcs" },
+            { id: 149, name: "Bedcover Set Single (Termasuk Sprei)", category: "Rumah Tangga", price: 35000, unit: "set" },
+            { id: 150, name: "Bedcover Set King (Termasuk Sprei)", category: "Rumah Tangga", price: 55000, unit: "set" },
+            { id: 151, name: "Selimut Tipis / Fleece", category: "Rumah Tangga", price: 18000, unit: "pcs" },
+            { id: 152, name: "Selimut Tebal / Bulu", category: "Rumah Tangga", price: 28000, unit: "pcs" },
+            { id: 153, name: "Quilt / Duvet Insert", category: "Rumah Tangga", price: 40000, unit: "pcs" },
+            { id: 154, name: "Sprei Set Single", category: "Rumah Tangga", price: 15000, unit: "set" },
+            { id: 155, name: "Sprei Set King", category: "Rumah Tangga", price: 22000, unit: "set" },
+            { id: 156, name: "Bantal Tidur Standar (Dacron)", category: "Rumah Tangga", price: 20000, unit: "pcs" },
+            { id: 157, name: "Guling Tidur Standar", category: "Rumah Tangga", price: 20000, unit: "pcs" },
+            { id: 158, name: "Bantal Bulu Angsa / Memory Foam", category: "Rumah Tangga", price: 35000, unit: "pcs" },
+            { id: 159, name: "Bantal Kursi / Sofa Kecil", category: "Rumah Tangga", price: 12000, unit: "pcs" },
+            { id: 160, name: "Gorden Tipis / Vitrase", category: "Rumah Tangga", price: 10000, unit: "m²" },
+            { id: 161, name: "Gorden Sedang / Katun", category: "Rumah Tangga", price: 15000, unit: "m²" },
+            { id: 162, name: "Gorden Tebal / Blackout", category: "Rumah Tangga", price: 20000, unit: "m²" },
+            { id: 163, name: "Gorden Kantor / Vertical Blind", category: "Rumah Tangga", price: 25000, unit: "m²" },
+            { id: 164, name: "Karpet Tipis / Standar", category: "Rumah Tangga", price: 15000, unit: "m²" },
+            { id: 165, name: "Karpet Bulu / Shaggy", category: "Rumah Tangga", price: 25000, unit: "m²" },
+            { id: 166, name: "Karpet Masjid / Mushola", category: "Rumah Tangga", price: 12000, unit: "m²" },
+            { id: 167, name: "Karpet Kantor / Tile", category: "Rumah Tangga", price: 18000, unit: "m²" },
+            { id: 168, name: "Karpet Ambal / Turki Tebal", category: "Rumah Tangga", price: 30000, unit: "m²" },
+            { id: 169, name: "Sajadah Standar", category: "Rumah Tangga", price: 10000, unit: "pcs" },
+            { id: 170, name: "Sajadah Tebal / Busa", category: "Rumah Tangga", price: 20000, unit: "pcs" },
+            { id: 171, name: "Tikar / Karpet Karakter (Set Bantal)", category: "Rumah Tangga", price: 50000, unit: "set" },
+            { id: 172, name: "Taplak Meja Makan Kecil", category: "Rumah Tangga", price: 12000, unit: "pcs" },
+            { id: 173, name: "Taplak Meja Makan Besar / Pesta", category: "Rumah Tangga", price: 25000, unit: "pcs" },
+            { id: 174, name: "Sarung Kursi Pesta / Kantor", category: "Rumah Tangga", price: 10000, unit: "pcs" },
+            { id: 175, name: "Keset Kaki Rumah Tangga", category: "Rumah Tangga", price: 10000, unit: "pcs" },
+
+            // 8. Perlengkapan Bayi, Boneka & Lainnya (176 - 200)
+            { id: 176, name: "Laundry Pakaian Bayi (Deterjen Khusus)", category: "Bayi & Boneka", price: 12000, unit: "kg" },
+            { id: 177, name: "Cuci Stroller Bayi Standar", category: "Bayi & Boneka", price: 120000, unit: "pcs" },
+            { id: 178, name: "Cuci Stroller Bayi Cabin / Lipat", category: "Bayi & Boneka", price: 100000, unit: "pcs" },
+            { id: 179, name: "Cuci Stroller Bayi Twin / Double", category: "Bayi & Boneka", price: 180000, unit: "pcs" },
+            { id: 180, name: "Cuci Car Seat Bayi", category: "Bayi & Boneka", price: 100000, unit: "pcs" },
+            { id: 181, name: "Cuci Bouncer / Kursi Goyang Bayi", category: "Bayi & Boneka", price: 75000, unit: "pcs" },
+            { id: 182, name: "Cuci Baby Box / Tempat Tidur Bayi", category: "Bayi & Boneka", price: 150000, unit: "pcs" },
+            { id: 183, name: "Cuci Gendongan Bayi (Hipseat/SSC)", category: "Bayi & Boneka", price: 40000, unit: "pcs" },
+            { id: 184, name: "Cuci Gendongan Jarik / Kain", category: "Bayi & Boneka", price: 15000, unit: "pcs" },
+            { id: 185, name: "Cuci Kasur Lipat Bayi", category: "Bayi & Boneka", price: 45000, unit: "pcs" },
+            { id: 186, name: "Cuci Bantal Menyusui", category: "Bayi & Boneka", price: 30000, unit: "pcs" },
+            { id: 187, name: "Cuci Boneka Mini (< 20 cm)", category: "Bayi & Boneka", price: 15000, unit: "pcs" },
+            { id: 188, name: "Cuci Boneka Kecil (20 - 35 cm)", category: "Bayi & Boneka", price: 20000, unit: "pcs" },
+            { id: 189, name: "Cuci Boneka Sedang (35 - 50 cm)", category: "Bayi & Boneka", price: 30000, unit: "pcs" },
+            { id: 190, name: "Cuci Boneka Besar (50 - 80 cm)", category: "Bayi & Boneka", price: 45000, unit: "pcs" },
+            { id: 191, name: "Cuci Boneka Jumbo (80 - 120 cm)", category: "Bayi & Boneka", price: 70000, unit: "pcs" },
+            { id: 192, name: "Cuci Boneka Super Jumbo (> 120 cm)", category: "Bayi & Boneka", price: 100000, unit: "pcs" },
+            { id: 193, name: "Cuci Tenda Camping Kecil (2-3 Orang)", category: "Bayi & Boneka", price: 60000, unit: "pcs" },
+            { id: 194, name: "Cuci Tenda Camping Besar (4-6 Orang)", category: "Bayi & Boneka", price: 95000, unit: "pcs" },
+            { id: 195, name: "Cuci Sleeping Bag Camping", category: "Bayi & Boneka", price: 30000, unit: "pcs" },
+            { id: 196, name: "Cuci Matras Yoga", category: "Bayi & Boneka", price: 25000, unit: "pcs" },
+            { id: 197, name: "Cuci Sarung Jok Mobil (Full Set)", category: "Bayi & Boneka", price: 150000, unit: "set" },
+            { id: 198, name: "Cuci Bed Cover Anjing / Kucing", category: "Bayi & Boneka", price: 25000, unit: "pcs" },
+            { id: 199, name: "Penghilang Noda Membandel (Spotting)", category: "Bayi & Boneka", price: 15000, unit: "noda" },
+            { id: 200, name: "Treatment Anti Bakteri & Jamur (Ozoning)", category: "Bayi & Boneka", price: 20000, unit: "kg" }
+        ];
+
+        const BADGE_CLASS = {
+            "Kiloan": "badge-kiloan",
+            "Satuan Pakaian": "badge-satuan",
+            "Dry Cleaning": "badge-dry",
+            "Jaket & Kulit": "badge-jaket",
+            "Sepatu": "badge-sepatu",
+            "Tas & Helm": "badge-tas",
+            "Rumah Tangga": "badge-rumah",
+            "Bayi & Boneka": "badge-bayi"
+        };
+
+        const state = {
+            category: "Semua",
+            query: "",
+        };
+
+        const els = {
+            searchInput: document.getElementById("searchInput"),
+            clearSearch: document.getElementById("clearSearch"),
+            categoryNav: document.getElementById("categoryNav"),
+            laundryGrid: document.getElementById("laundryGrid"),
+            emptyState: document.getElementById("emptyState"),
+            resetBtn: document.getElementById("resetBtn"),
+            totalBadge: document.getElementById("totalBadge"),
+            resultSummary: document.getElementById("resultSummary"),
+            activeFilterLabel: document.getElementById("activeFilterLabel")
+        };
+
+        const formatRupiah = (n) => new Intl.NumberFormat("id-ID", {
+            style: "currency",
+            currency: "IDR",
+            maximumFractionDigits: 0
+        }).format(n);
+
+        const renderCategories = () => {
+            const counts = LAUNDRY_SERVICES.reduce((acc, item) => {
+                acc[item.category] = (acc[item.category] || 0) + 1;
+                return acc;
+            }, {});
+
+            const categories = ["Semua", ...Object.keys(counts)];
+            const frag = document.createDocumentFragment();
+
+            categories.forEach((cat) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `cat-btn ${state.category === cat ? "active" : ""}`;
+                const total = cat === "Semua" ? LAUNDRY_SERVICES.length : counts[cat];
+                btn.innerHTML = `<span>${cat}</span><span class="cat-count">${total}</span>`;
+                btn.addEventListener("click", () => {
+                    state.category = cat;
+                    renderCategories();
+                    renderGrid();
+                });
+                frag.appendChild(btn);
+            });
+
+            els.categoryNav.innerHTML = "";
+            els.categoryNav.appendChild(frag);
+        };
+
+        const getFilteredServices = () => {
+            const q = state.query.trim().toLowerCase();
+            let list = LAUNDRY_SERVICES.filter((item) => {
+                const catOk = state.category === "Semua" || item.category === state.category;
+                const qOk = !q ||
+                    item.name.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q) ||
+                    item.unit.toLowerCase().includes(q);
+                return catOk && qOk;
+            });
+
+            return list;
+        };
+
+        const renderGrid = () => {
+            const items = getFilteredServices();
+            els.clearSearch.classList.toggle("visible", state.query.length > 0);
+            els.totalBadge.textContent = `${LAUNDRY_SERVICES.length} Layanan`;
+            els.resultSummary.textContent = `Menampilkan ${items.length} layanan`;
+            els.activeFilterLabel.textContent = `Kategori: ${state.category}`;
+
+            if (items.length === 0) {
+                els.laundryGrid.style.display = "none";
+                els.emptyState.classList.add("visible");
+                return;
+            }
+
+            els.laundryGrid.style.display = "grid";
+            els.emptyState.classList.remove("visible");
+
+            const frag = document.createDocumentFragment();
+            items.forEach((item) => {
+                const card = document.createElement("article");
+                card.className = "card";
+                const badgeClass = BADGE_CLASS[item.category] || "";
+                card.innerHTML = `
+                    <div class="card-top">
+                        <span class="badge ${badgeClass}">${item.category}</span>
+                        <span class="code">#${String(item.id).padStart(3, "0")}</span>
+                    </div>
+                    <h2 class="card-title">${item.name}</h2>
+                    <div class="card-bottom">
+                        <span class="price">${formatRupiah(item.price)}</span>
+                        <span class="unit">/ ${item.unit}</span>
+                    </div>
+                `;
+                frag.appendChild(card);
+            });
+
+            els.laundryGrid.innerHTML = "";
+            els.laundryGrid.appendChild(frag);
+        };
+
+        els.searchInput.addEventListener("input", (e) => {
+            state.query = e.target.value;
+            renderGrid();
+        });
+
+        els.clearSearch.addEventListener("click", () => {
+            els.searchInput.value = "";
+            state.query = "";
+            els.searchInput.focus();
+            renderGrid();
+        });
+
+        els.resetBtn.addEventListener("click", () => {
+            state.category = "Semua";
+            state.query = "";
+            els.searchInput.value = "";
+            renderCategories();
+            renderGrid();
+        });
+
+        renderCategories();
+        renderGrid();
+    </script>
+</body>
+</html>
